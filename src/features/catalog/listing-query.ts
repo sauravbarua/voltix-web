@@ -12,7 +12,7 @@ export const SORT_OPTIONS = [
   { value: 'rating_desc', label: 'Meilleures notes' },
 ] as const;
 
-export type ListingSort = (typeof SORT_OPTIONS)[number]['value'];
+export type ListingSort = (typeof SORT_OPTIONS)[number]['value'] | 'relevance';
 export const DEFAULT_SORT: ListingSort = 'newest';
 export const PAGE_SIZE = 24;
 export const MIN_RATINGS = [4, 3, 2] as const;
@@ -28,6 +28,8 @@ export interface ListingParams {
   minRating: MinRating | null;
   sort: ListingSort;
   page: number;
+  /** The search text; only the search page sets it. */
+  q?: string | null | undefined;
 }
 
 export const EMPTY_PARAMS: ListingParams = {
@@ -101,6 +103,7 @@ export function parseListingParams(raw: RawSearchParams): ListingParams {
 /** The browser query string; defaults are left out so URLs stay short. */
 export function toQueryString(params: ListingParams): string {
   const search = new URLSearchParams();
+  if (params.q) search.set('q', params.q);
   if (params.brand) search.set('brand', params.brand);
   if (params.category) search.set('category', params.category);
   if (params.minPriceCents !== null) search.set('minPrice', String(params.minPriceCents));
@@ -108,7 +111,7 @@ export function toQueryString(params: ListingParams): string {
   if (params.inStock) search.set('inStock', 'true');
   if (params.minRating !== null) search.set('minRating', String(params.minRating));
   if (params.onSale) search.set('onSale', 'true');
-  if (params.sort !== DEFAULT_SORT) search.set('sort', params.sort);
+  if (params.sort !== (params.q ? 'relevance' : DEFAULT_SORT)) search.set('sort', params.sort);
   if (params.page > 1) search.set('page', String(params.page));
   return search.toString();
 }
@@ -126,7 +129,7 @@ export function listingHref(
 }
 
 export function clearFilters(params: ListingParams): ListingParams {
-  return { ...EMPTY_PARAMS, sort: params.sort };
+  return { ...EMPTY_PARAMS, sort: params.sort, ...(params.q ? { q: params.q } : {}) };
 }
 
 /** What a "remove this filter" chip changes. `key` is the API's `appliedFilters[].key`. */
@@ -166,7 +169,9 @@ export function apiQuery(
   if (params.inStock) query.inStock = 'true';
   if (params.onSale) query.onSale = 'true';
   if (params.minRating !== null) query.minRating = String(params.minRating);
-  if (params.sort !== DEFAULT_SORT) query.sort = params.sort;
+  if (params.q) query.q = params.q;
+  // With a search text the API defaults to relevance, so the sort is always sent.
+  if (params.q || params.sort !== DEFAULT_SORT) query.sort = params.sort;
   if (params.page > 1) query.page = String(params.page);
   return query;
 }
@@ -202,4 +207,17 @@ export function flattenCategories(nodes: readonly CategoryTreeNode[], depth = 0)
     { slug: node.slug, name: node.name, depth },
     ...flattenCategories(node.children, depth + 1),
   ]);
+}
+
+/** Only offered (and only valid) when there is a search text. */
+export const RELEVANCE_OPTION = { value: 'relevance', label: 'Pertinence' } as const;
+
+/** The sort of a search: no or unknown value means relevance. */
+export function resolveSearchSort(value: string | undefined): ListingSort {
+  return SORT_OPTIONS.find((option) => option.value === value)?.value ?? 'relevance';
+}
+
+/** What a value of the sort menu means; "relevance" is not known to parseSort. */
+export function sortFromValue(value: string): ListingSort {
+  return value === 'relevance' ? 'relevance' : parseSort(value);
 }

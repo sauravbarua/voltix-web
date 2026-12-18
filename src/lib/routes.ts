@@ -2,6 +2,7 @@
 export const routes = {
   home: '/',
   search: '/recherche',
+  compare: '/comparer',
   onSale: '/recherche?onSale=true',
   brands: '/marques',
   cart: '/panier',

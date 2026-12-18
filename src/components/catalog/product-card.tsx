@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Price } from '@/components/catalog/price';
 import { Rating } from '@/components/catalog/rating';
 import { StockBadge } from '@/components/catalog/stock-badge';
+import { CompareToggle } from '@/components/compare/compare-toggle';
 import { Button } from '@/components/ui/button';
 import { brandPath, productPath } from '@/features/catalog/paths';
 import type { ProductCardData } from '@/features/catalog/schemas';
@@ -102,6 +103,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </Link>
         </Button>
       )}
+      <CompareToggle slug={product.slug} name={name} />
     </article>
   );
 }
