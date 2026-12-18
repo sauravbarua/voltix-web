@@ -14,6 +14,8 @@ export const routes = {
   googleCallback: '/auth/google/callback',
   account: '/compte/profil',
   orders: '/compte/commandes',
+  addresses: '/compte/adresses',
+  reviews: '/compte/avis',
   admin: '/admin',
   terms: '/cgv',
   privacy: '/confidentialite',
