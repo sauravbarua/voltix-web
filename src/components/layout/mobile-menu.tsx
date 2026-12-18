@@ -4,8 +4,8 @@ import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRef, type MouseEvent } from 'react';
 import { LogoMark } from '@/components/layout/logo-mark';
+import { MobileAccountLinks } from '@/components/layout/mobile-account-links';
 import type { NavLink } from '@/components/layout/nav-links';
-import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
 interface MobileMenuProps {
@@ -81,9 +81,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
                 {link.label}
               </Link>
             ))}
-            <Link href={routes.login} className="flex min-h-12 items-center font-bold">
-              Se connecter
-            </Link>
+            <MobileAccountLinks onDone={close} />
           </nav>
         </div>
       </dialog>

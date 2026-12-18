@@ -1,5 +1,6 @@
-import { Search, ShoppingCart, User } from 'lucide-react';
+import { Search, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
+import { AccountMenu } from '@/components/layout/account-menu';
 import { LogoMark } from '@/components/layout/logo-mark';
 import { MobileMenu } from '@/components/layout/mobile-menu';
 import { categoryNavLinks, primaryNavLinks } from '@/components/layout/nav-links';
@@ -8,35 +9,6 @@ import { Popover } from '@/components/layout/popover';
 import { Button } from '@/components/ui/button';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
-
-/** Logged-out menu. Phase 4 swaps in the signed-in menu from the session. */
-function AccountMenu() {
-  return (
-    <Popover
-      triggerClassName="flex min-h-11 items-center gap-2 rounded-full px-3 hover:bg-soft"
-      panelClassName="w-72 p-2"
-      trigger={
-        <>
-          <User className="size-[22px]" aria-hidden="true" />
-          <span className="sr-only text-sm font-bold xl:not-sr-only">Se connecter</span>
-        </>
-      }
-    >
-      <div className="flex flex-col gap-3 p-3">
-        <p className="font-bold">Bienvenue chez Voltix</p>
-        <Button asChild size="sm" className="w-full">
-          <Link href={routes.login}>Se connecter</Link>
-        </Button>
-        <Link
-          href={routes.register}
-          className="inline-flex min-h-11 items-center justify-center font-bold underline underline-offset-4 hover:text-accent"
-        >
-          Créer un compte
-        </Link>
-      </div>
-    </Popover>
-  );
-}
 
 /** Empty mini-cart. Phase 5 fills it from the cart endpoints. */
 function CartMenu() {
