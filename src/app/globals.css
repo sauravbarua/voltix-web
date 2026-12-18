@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/* Voltix design tokens, copied from the design index. "static" keeps every variable
+   in the CSS even when no class uses it yet (the toast region reads some of them). */
+@theme static {
+  --color-page: #f6f6f3;
+  --color-ink: #111418;
+  --color-soft: #e8e9e4;
+  --color-line: #dedfda;
+  --color-muted: #565c66;
+  --color-accent: #d92d20;
+  --color-accent-dark: #b42318;
+  --color-tone-1: #e7ddd0;
+  --color-tone-2: #cfd6de;
+  --color-tone-3: #d3e0d8;
+  --color-tone-4: #dcd3e4;
+  --color-tone-5: #d9dbd3;
+  --color-ok-bg: #dcf3e4;
+  --color-ok-ink: #14532d;
+  --color-ok-dot: #16a34a;
+  --color-warn-bg: #fdefc8;
+  --color-warn-ink: #7a4a00;
+  --color-warn-dot: #d97706;
+  --color-bad-bg: #fde1de;
+  --color-bad-ink: #8f1d14;
+  --color-bad-dot: #d92d20;
+  --color-info-bg: #ddeafe;
+  --color-info-ink: #1e3a8a;
+  --color-info-dot: #2563eb;
+  --color-neutral-ink: #343a44;
+  --color-neutral-dot: #6b7280;
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* shadcn/ui names mapped onto the Voltix tokens. In Voltix "muted" is grey TEXT and
+     "accent" is the red: after `shadcn add`, replace bg-muted / bg-accent with bg-soft. */
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-ink);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-soft);
+  --color-secondary-foreground: var(--color-ink);
+  --color-destructive: var(--color-accent);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-accent);
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-base text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-[-0.02em];
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto !important;
+    }
+  }
+}
