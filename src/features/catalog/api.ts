@@ -7,11 +7,12 @@ import {
   categoryTreeSchema,
   listingSchema,
 } from './listing-schemas';
+import { productDetailSchema, relatedSchema, reviewsSchema } from './product-schemas';
 import { brandSummarySchema } from './schemas';
 
 export const CATALOG_REVALIDATE_SECONDS = 60;
 
-function options() {
+export function options() {
   return { baseUrl: getEnv().API_URL, next: { revalidate: CATALOG_REVALIDATE_SECONDS } };
 }
 
@@ -28,8 +29,20 @@ export const getBrands = () => apiRequest('/brands', brandsSchema, options());
 export const getBrand = (slug: string) =>
   apiRequest(`/brands/${encodeURIComponent(slug)}`, brandSummarySchema, options());
 
+export const getProduct = (slug: string) =>
+  apiRequest(`/products/${encodeURIComponent(slug)}`, productDetailSchema, options());
+
+export const getReviews = (slug: string, query: Record<string, string>) =>
+  apiRequest(`/products/${encodeURIComponent(slug)}/reviews`, reviewsSchema, {
+    ...options(),
+    query,
+  });
+
+export const getRelated = (slug: string) =>
+  apiRequest(`/products/${encodeURIComponent(slug)}/related`, relatedSchema, options());
+
 /** An unknown slug answers 404; pages turn that into `null`, any other failure is rethrown. */
-async function orNull<T>(request: Promise<T>): Promise<T | null> {
+export async function orNull<T>(request: Promise<T>): Promise<T | null> {
   try {
     return await request;
   } catch (error) {
@@ -40,3 +53,4 @@ async function orNull<T>(request: Promise<T>): Promise<T | null> {
 
 export const findCategory = (slug: string) => orNull(getCategory(slug));
 export const findBrand = (slug: string) => orNull(getBrand(slug));
+export const findProduct = (slug: string) => orNull(getProduct(slug));
