@@ -111,3 +111,5 @@ export function toAddressBody(values: AddressFormValues): AddressBody {
     isDefault: values.isDefault,
   };
 }
+
+export const isFrenchPhone = (value: string): boolean => PHONE.test(compactPhone(value));

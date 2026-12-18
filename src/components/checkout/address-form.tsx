@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from 'react';
 
+import { updateAddress } from '@/features/account/api';
+import { addressFormFrom, toAddressPatch } from '@/features/account/validation';
 import { Button } from '@/components/ui/button';
 import { createAddress } from '@/features/checkout/api';
 import { addressSaveError } from '@/features/checkout/errors';
@@ -20,12 +22,22 @@ import {
 import { TextInput } from './text-input';
 
 interface AddressFormProps {
-  onCreated: (address: Address) => void;
+  /** Present when editing an existing address. */
+  address?: Address | undefined;
+  onSaved: (address: Address) => void;
   onCancel?: (() => void) | undefined;
+  defaultLabel?: string;
 }
 
-export function AddressForm({ onCreated, onCancel }: AddressFormProps) {
-  const [values, setValues] = useState<AddressFormValues>(emptyAddressForm);
+export function AddressForm({
+  address,
+  onSaved,
+  onCancel,
+  defaultLabel = 'Utiliser comme adresse par défaut',
+}: AddressFormProps) {
+  const [values, setValues] = useState<AddressFormValues>(() =>
+    address ? addressFormFrom(address) : emptyAddressForm,
+  );
   const [errors, setErrors] = useState<AddressErrors>({});
   const [banner, setBanner] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -57,7 +69,10 @@ export function AddressForm({ onCreated, onCancel }: AddressFormProps) {
     setBanner(null);
     setSubmitting(true);
     try {
-      onCreated(await createAddress(toAddressBody(values)));
+      const saved = address
+        ? await updateAddress(address.id, toAddressPatch(values, address))
+        : await createAddress(toAddressBody(values));
+      onSaved(saved);
     } catch (error) {
       const failure = addressSaveError(error);
       const serverErrors: AddressErrors = {};
@@ -68,10 +83,12 @@ export function AddressForm({ onCreated, onCancel }: AddressFormProps) {
     }
   }
 
+  const locked = address?.isDefault === true;
+
   return (
     <form
       noValidate
-      aria-label="Nouvelle adresse"
+      aria-label={address ? 'Modifier l’adresse' : 'Nouvelle adresse'}
       onSubmit={(event) => void handleSubmit(event)}
       className="flex flex-col gap-4"
     >
@@ -182,12 +199,13 @@ export function AddressForm({ onCreated, onCancel }: AddressFormProps) {
         <input
           type="checkbox"
           checked={values.isDefault}
+          disabled={locked}
           onChange={(event) =>
             setValues((current) => ({ ...current, isDefault: event.target.checked }))
           }
           className="size-4 accent-ink"
         />
-        Utiliser comme adresse par défaut
+        {defaultLabel}
       </label>
       <div className="flex flex-wrap gap-3">
         <Button type="submit" variant="dark" loading={submitting}>

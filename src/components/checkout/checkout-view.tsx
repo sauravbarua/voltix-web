@@ -194,7 +194,7 @@ export function CheckoutView({ cloudName, redirect = defaultRedirect }: Checkout
                   Ajoutez une adresse de livraison
                 </h2>
                 <p className="text-neutral-ink">Vous n’avez pas encore d’adresse enregistrée.</p>
-                <AddressForm onCreated={handleCreated} />
+                <AddressForm onSaved={handleCreated} />
               </section>
             ) : (
               <>
@@ -208,7 +208,7 @@ export function CheckoutView({ cloudName, redirect = defaultRedirect }: Checkout
                 {adding ? (
                   <section className="flex flex-col gap-4 rounded-2xl border-[1.5px] border-line bg-white p-6">
                     <h2 className="font-display text-xl font-bold text-ink">Nouvelle adresse</h2>
-                    <AddressForm onCreated={handleCreated} onCancel={() => setAdding(false)} />
+                    <AddressForm onSaved={handleCreated} onCancel={() => setAdding(false)} />
                   </section>
                 ) : null}
               </>
