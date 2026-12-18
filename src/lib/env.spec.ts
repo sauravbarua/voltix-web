@@ -29,3 +29,23 @@ describe('parseEnv', () => {
     expect(names.sort()).toEqual(Object.keys(envSchema.shape).sort());
   });
 });
+
+describe('CLOUDINARY_CLOUD_NAME', () => {
+  const base = { API_URL: 'http://localhost:4000', SITE_URL: 'http://localhost:3000' };
+
+  it('is optional', () => {
+    expect(parseEnv(base).CLOUDINARY_CLOUD_NAME).toBeUndefined();
+  });
+
+  it('treats an empty value as not set', () => {
+    expect(
+      parseEnv({ ...base, CLOUDINARY_CLOUD_NAME: '  ' }).CLOUDINARY_CLOUD_NAME,
+    ).toBeUndefined();
+  });
+
+  it('keeps a trimmed cloud name', () => {
+    expect(parseEnv({ ...base, CLOUDINARY_CLOUD_NAME: ' demo ' }).CLOUDINARY_CLOUD_NAME).toBe(
+      'demo',
+    );
+  });
+});

@@ -6,6 +6,11 @@ const trimTrailingSlashes = (value: string): string => value.replace(/\/+$/, '')
 export const envSchema = z.object({
   API_URL: z.url().transform(trimTrailingSlashes),
   SITE_URL: z.url().transform(trimTrailingSlashes),
+  /** Cloudinary cloud name for product images. Empty means no images (placeholders are shown). */
+  CLOUDINARY_CLOUD_NAME: z
+    .string()
+    .optional()
+    .transform((value) => (value === undefined || value.trim() === '' ? undefined : value.trim())),
 });
 
 export type Env = z.output<typeof envSchema>;
