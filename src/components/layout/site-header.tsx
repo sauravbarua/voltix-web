@@ -2,7 +2,8 @@ import { Search, ShoppingCart, User } from 'lucide-react';
 import Link from 'next/link';
 import { LogoMark } from '@/components/layout/logo-mark';
 import { MobileMenu } from '@/components/layout/mobile-menu';
-import { primaryNavLinks } from '@/components/layout/nav-links';
+import { categoryNavLinks, primaryNavLinks } from '@/components/layout/nav-links';
+import type { NavCategory } from '@/features/catalog/nav';
 import { Popover } from '@/components/layout/popover';
 import { Button } from '@/components/ui/button';
 import { routes } from '@/lib/routes';
@@ -66,7 +67,14 @@ function CartMenu() {
   );
 }
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  /** Top-level categories from the API; the layout fetches them. */
+  categories?: readonly NavCategory[];
+}
+
+export function SiteHeader({ categories = [] }: SiteHeaderProps) {
+  const links = [...categoryNavLinks(categories), ...primaryNavLinks];
+
   return (
     <>
       <div className="bg-ink px-4 py-2.5 text-center text-[13px] text-page">
@@ -74,7 +82,7 @@ export function SiteHeader() {
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-6 lg:flex-nowrap lg:gap-x-6">
-          <MobileMenu links={primaryNavLinks} />
+          <MobileMenu links={links} />
           <Link
             href={routes.home}
             className="flex items-center gap-2 font-display text-[26px] font-extrabold tracking-[-0.02em]"
@@ -117,9 +125,9 @@ export function SiteHeader() {
           </div>
         </div>
         <nav aria-label="Navigation principale" className="hidden border-t border-line lg:block">
-          <ul className="mx-auto flex max-w-[1280px] items-center gap-1 px-6">
-            {primaryNavLinks.map((link, index) => (
-              <li key={link.href} className={cn(index === 0 && 'ml-auto')}>
+          <ul className="mx-auto flex max-w-[1280px] items-center gap-1 overflow-x-auto whitespace-nowrap px-6">
+            {links.map((link, index) => (
+              <li key={link.href} className={cn(index === categories.length && 'ml-auto')}>
                 <Link
                   href={link.href}
                   className={cn(

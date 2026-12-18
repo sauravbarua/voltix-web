@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { LogoMark } from '@/components/layout/logo-mark';
+import type { NavCategory } from '@/features/catalog/nav';
+import { categoryPath } from '@/features/catalog/paths';
 import { routes } from '@/lib/routes';
+import { cn } from '@/lib/utils';
 
 const linkClass = 'flex min-h-9 items-center text-sm text-[#C9CCD2] hover:text-white';
 
@@ -23,13 +26,23 @@ const columns = [
   },
 ] as const;
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  /** Top-level categories from the API; the layout fetches them. */
+  categories?: readonly NavCategory[];
+}
+
+export function SiteFooter({ categories = [] }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="mt-auto bg-ink text-[#C9CCD2]">
       <div className="mx-auto max-w-[1280px] px-4 pb-8 pt-14 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={cn(
+            'grid gap-10 sm:grid-cols-2',
+            categories.length > 0 ? 'lg:grid-cols-5' : 'lg:grid-cols-4',
+          )}
+        >
           <div className="flex flex-col gap-3">
             <p className="flex items-center gap-2 font-display text-2xl font-extrabold text-page">
               <LogoMark />
@@ -42,6 +55,16 @@ export function SiteFooter() {
               50&nbsp;€.
             </p>
           </div>
+          {categories.length > 0 && (
+            <div className="flex flex-col">
+              <p className="mb-2 font-bold text-page">Catégories</p>
+              {categories.map((category) => (
+                <Link key={category.slug} href={categoryPath(category.slug)} className={linkClass}>
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          )}
           {columns.map((column) => (
             <div key={column.title} className="flex flex-col">
               <p className="mb-2 font-bold text-page">{column.title}</p>

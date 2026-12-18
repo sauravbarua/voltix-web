@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 import './globals.css';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { Toaster } from '@/components/ui/sonner';
+import { getNavCategories } from '@/features/catalog/nav';
 import { getEnv } from '@/lib/env';
 import { fontDisplay, fontSans } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
@@ -26,7 +28,11 @@ export const viewport: Viewport = {
   themeColor: '#F6F6F3',
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  // Rendered per request, so `next build` never calls the API for the menus.
+  await connection();
+  const categories = await getNavCategories();
+
   return (
     <html lang="fr" className={cn(fontDisplay.variable, fontSans.variable)}>
       <body className="flex min-h-screen flex-col">
@@ -36,11 +42,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Aller au contenu
         </a>
-        <SiteHeader />
+        <SiteHeader categories={categories} />
         <main id="contenu" tabIndex={-1} className="flex flex-1 flex-col">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter categories={categories} />
         <Toaster />
       </body>
     </html>
