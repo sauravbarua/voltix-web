@@ -33,7 +33,9 @@ describe('ProductHero', () => {
     fireEvent.click(screen.getByRole('radio', { name: /256 Go/ }));
 
     expect(screen.getByRole('radio', { name: /^Noir/ })).toBeChecked();
-    for (const button of screen.getAllByRole('button', { name: /Ajouter au panier/ })) {
+    for (const button of screen.getAllByRole('button', {
+      name: /Ajouter au panier|Indisponible/,
+    })) {
       expect(button).toBeDisabled();
     }
   });

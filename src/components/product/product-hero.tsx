@@ -1,15 +1,15 @@
 'use client';
 
-import { ShieldCheck, ShoppingCart, Truck, Undo2 } from 'lucide-react';
+import { ShieldCheck, Truck, Undo2 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Price } from '@/components/catalog/price';
 import { Rating } from '@/components/catalog/rating';
 import { StockBadge } from '@/components/catalog/stock-badge';
+import { AddToCartButton } from '@/components/product/add-to-cart-button';
 import { ProductGallery, type ImageUrls } from '@/components/product/product-gallery';
 import { QuantityField } from '@/components/product/quantity-field';
 import { VariantPicker } from '@/components/product/variant-picker';
-import { Button } from '@/components/ui/button';
 import { brandPath } from '@/features/catalog/paths';
 import type { ProductDetail } from '@/features/catalog/product-schemas';
 import {
@@ -21,16 +21,6 @@ import {
   type Selection,
 } from '@/features/catalog/variant-selection';
 import { formatEuros } from '@/lib/format';
-
-/** Phase 5 turns this into the real add-to-cart button. */
-function AddToCartButton({ className }: { className?: string }) {
-  return (
-    <Button type="button" disabled className={className}>
-      <ShoppingCart className="size-5" aria-hidden="true" />
-      Ajouter au panier
-    </Button>
-  );
-}
 
 interface ProductHeroProps {
   detail: ProductDetail;
@@ -44,6 +34,7 @@ export function ProductHero({ detail, imageUrls }: ProductHeroProps) {
   if (variant === null) return null;
 
   const images = variantImages(detail, variant);
+  const inStock = variant.availability !== 'OUT_OF_STOCK';
 
   return (
     <div className="grid gap-8 lg:grid-cols-[58fr_42fr] lg:gap-12">
@@ -87,9 +78,13 @@ export function ProductHero({ detail, imageUrls }: ProductHeroProps) {
           </div>
           <div className="flex flex-wrap items-start gap-3">
             <QuantityField value={quantity} onChange={setQuantity} />
-            <AddToCartButton className="min-w-0 flex-1 !min-h-14 text-lg" />
+            <AddToCartButton
+              variantId={variant.id}
+              quantity={quantity}
+              inStock={inStock}
+              className="min-w-0 flex-1 !min-h-14 text-lg"
+            />
           </div>
-          <p className="text-[13px] text-muted">L’ajout au panier sera disponible prochainement.</p>
         </form>
 
         <ul className="divide-y divide-line rounded-2xl border border-line bg-white text-sm">
@@ -119,7 +114,12 @@ export function ProductHero({ detail, imageUrls }: ProductHeroProps) {
           <p className="truncate text-[13px] text-muted">{detail.name}</p>
           <p className="font-display text-xl font-extrabold">{formatEuros(variant.priceCents)}</p>
         </div>
-        <AddToCartButton className="flex-1" />
+        <AddToCartButton
+          variantId={variant.id}
+          quantity={quantity}
+          inStock={inStock}
+          className="flex-1"
+        />
       </div>
     </div>
   );

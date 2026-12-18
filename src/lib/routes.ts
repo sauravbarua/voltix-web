@@ -4,6 +4,8 @@ export const routes = {
   search: '/recherche',
   onSale: '/recherche?onSale=true',
   brands: '/marques',
+  cart: '/panier',
+  checkout: '/commande',
   login: '/connexion',
   register: '/inscription',
   verifyEmail: '/verification-email',

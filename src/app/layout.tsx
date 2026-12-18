@@ -32,6 +32,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // Rendered per request, so `next build` never calls the API for the menus.
   await connection();
   const categories = await getNavCategories();
+  const cloudName = getEnv().CLOUDINARY_CLOUD_NAME;
 
   return (
     <html lang="fr" className={cn(fontDisplay.variable, fontSans.variable)}>
@@ -42,7 +43,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         >
           Aller au contenu
         </a>
-        <SiteHeader categories={categories} />
+        <SiteHeader categories={categories} cloudName={cloudName} />
         <main id="contenu" tabIndex={-1} className="flex flex-1 flex-col">
           {children}
         </main>

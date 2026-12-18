@@ -1,50 +1,22 @@
-import { Search, ShoppingCart } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Link from 'next/link';
 import { AccountMenu } from '@/components/layout/account-menu';
+import { CartMenu } from '@/components/layout/cart-menu';
 import { LogoMark } from '@/components/layout/logo-mark';
 import { MobileMenu } from '@/components/layout/mobile-menu';
 import { categoryNavLinks, primaryNavLinks } from '@/components/layout/nav-links';
 import type { NavCategory } from '@/features/catalog/nav';
-import { Popover } from '@/components/layout/popover';
-import { Button } from '@/components/ui/button';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
-
-/** Empty mini-cart. Phase 5 fills it from the cart endpoints. */
-function CartMenu() {
-  return (
-    <Popover
-      triggerClassName="relative flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-page hover:bg-black"
-      panelClassName="w-[min(92vw,400px)]"
-      trigger={
-        <>
-          <ShoppingCart className="size-5" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Panier</span>
-        </>
-      }
-    >
-      <div className="p-4">
-        <p className="font-display text-xl font-bold">Mon panier</p>
-        <div className="flex flex-col items-center gap-3 py-8 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-soft">
-            <ShoppingCart className="size-6" aria-hidden="true" />
-          </span>
-          <p className="font-bold">Votre panier est vide</p>
-          <Button asChild variant="outline" size="sm">
-            <Link href={routes.search}>Découvrir les produits</Link>
-          </Button>
-        </div>
-      </div>
-    </Popover>
-  );
-}
 
 interface SiteHeaderProps {
   /** Top-level categories from the API; the layout fetches them. */
   categories?: readonly NavCategory[];
+  /** Cloudinary cloud name: the browser builds the mini-cart image URLs from it. */
+  cloudName?: string | undefined;
 }
 
-export function SiteHeader({ categories = [] }: SiteHeaderProps) {
+export function SiteHeader({ categories = [], cloudName }: SiteHeaderProps) {
   const links = [...categoryNavLinks(categories), ...primaryNavLinks];
 
   return (
@@ -93,7 +65,7 @@ export function SiteHeader({ categories = [] }: SiteHeaderProps) {
           </form>
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
             <AccountMenu />
-            <CartMenu />
+            <CartMenu cloudName={cloudName} />
           </div>
         </div>
         <nav aria-label="Navigation principale" className="hidden border-t border-line lg:block">
