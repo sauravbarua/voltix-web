@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LogoMark } from '@/components/layout/logo-mark';
 import { routes } from '@/lib/routes';
 
 const linkClass = 'flex min-h-9 items-center text-sm text-[#C9CCD2] hover:text-white';
@@ -30,8 +31,11 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1280px] px-4 pb-8 pt-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-3">
-            <p className="font-display text-2xl font-extrabold text-page">
-              Voltix<span className="text-accent">.</span>
+            <p className="flex items-center gap-2 font-display text-2xl font-extrabold text-page">
+              <LogoMark />
+              <span>
+                Voltix<span className="text-accent">.</span>
+              </span>
             </p>
             <p className="text-sm leading-relaxed">
               Informatique, téléphonie, image et son, électroménager. Livraison offerte dès

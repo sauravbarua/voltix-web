@@ -1,5 +1,6 @@
 import { Search, ShoppingCart, User } from 'lucide-react';
 import Link from 'next/link';
+import { LogoMark } from '@/components/layout/logo-mark';
 import { MobileMenu } from '@/components/layout/mobile-menu';
 import { primaryNavLinks } from '@/components/layout/nav-links';
 import { Popover } from '@/components/layout/popover';
@@ -76,10 +77,13 @@ export function SiteHeader() {
           <MobileMenu links={primaryNavLinks} />
           <Link
             href={routes.home}
-            className="font-display text-[26px] font-extrabold tracking-[-0.02em]"
+            className="flex items-center gap-2 font-display text-[26px] font-extrabold tracking-[-0.02em]"
             aria-label="Voltix, accueil"
           >
-            Voltix<span className="text-accent">.</span>
+            <LogoMark />
+            <span>
+              Voltix<span className="text-accent">.</span>
+            </span>
           </Link>
           <form
             role="search"

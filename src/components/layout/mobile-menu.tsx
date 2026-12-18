@@ -3,6 +3,7 @@
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRef, type MouseEvent } from 'react';
+import { LogoMark } from '@/components/layout/logo-mark';
 import type { NavLink } from '@/components/layout/nav-links';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
@@ -52,8 +53,11 @@ export function MobileMenu({ links }: MobileMenuProps) {
       >
         <div className="flex h-full w-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-4 py-2">
-            <p className="font-display text-xl font-extrabold">
-              Voltix<span className="text-accent">.</span>
+            <p className="flex items-center gap-2 font-display text-xl font-extrabold">
+              <LogoMark className="size-7" />
+              <span>
+                Voltix<span className="text-accent">.</span>
+              </span>
             </p>
             <button
               type="button"
