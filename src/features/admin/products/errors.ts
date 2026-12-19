@@ -50,3 +50,18 @@ export function variantFailure(error: unknown): SaveFailure {
   }
   return { kind: 'form', message: 'L’enregistrement a échoué. Réessayez dans un instant.' };
 }
+
+/** What to tell the admin when an image upload or removal fails. */
+export function imageFailure(
+  error: unknown,
+): { kind: 'login' } | { kind: 'form'; message: string } {
+  const info = errorInfo(error);
+  if (info?.status === 401) return { kind: 'login' };
+  if (info?.status === 404)
+    return { kind: 'form', message: 'Ce produit ou cette image n’existe plus.' };
+  if (info?.status === 413) return { kind: 'form', message: 'Cette image dépasse 2 Mo.' };
+  if (info?.status === 400) {
+    return { kind: 'form', message: 'Image refusée : JPEG, PNG, WebP ou AVIF, 2 Mo au maximum.' };
+  }
+  return { kind: 'form', message: 'L’opération a échoué. Réessayez dans un instant.' };
+}

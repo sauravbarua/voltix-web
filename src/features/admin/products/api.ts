@@ -1,4 +1,4 @@
-import { apiRequest } from '@/lib/api/request';
+import { apiRequest, apiCommand } from '@/lib/api/request';
 import type { CreateProductBody, UpdateProductBody } from './product-form';
 import { productListQuery, type ProductListParams } from './query';
 import {
@@ -14,6 +14,7 @@ import {
   type BrandChoice,
   type CategoryOption,
   type ProductStatus,
+  adminImageSchema,
 } from './schemas';
 import type { UpdateVariantBody, VariantBody } from './variant-form';
 
@@ -111,4 +112,16 @@ export function updateVariant(variantId: string, body: UpdateVariantBody): Promi
     method: 'PATCH',
     body,
   });
+}
+
+/** The image is a multipart body: the file plus a JSON `data` field (see `toImageFormData`). */
+export function uploadProductImage(productId: string, form: FormData) {
+  return apiRequest(`${ADMIN_API}/products/${productId}/images`, adminImageSchema, {
+    method: 'POST',
+    body: form,
+  });
+}
+
+export function deleteProductImage(imageId: string) {
+  return apiCommand(`${ADMIN_API}/images/${imageId}`, { method: 'DELETE' });
 }

@@ -53,6 +53,7 @@ import { Field, INPUT_CLASS } from './field';
 import { SpecFields } from './spec-fields';
 import { StatusBadge } from './status-badge';
 import { VariantFields } from './variant-fields';
+import { ImagesSection } from './images-section';
 import { VariantsSection } from './variants-section';
 
 const CARD = 'rounded-2xl border border-line bg-white';
@@ -664,11 +665,17 @@ export function ProductEditor({ productId }: { productId: string | null }) {
         >
           {product
             ? ({ axes }) => (
-                <VariantsSection
-                  product={product}
-                  axes={axes}
-                  onProduct={(updated) => setLoaded({ status: 'ready', product: updated })}
-                />
+                <>
+                  <VariantsSection
+                    product={product}
+                    axes={axes}
+                    onProduct={(updated) => setLoaded({ status: 'ready', product: updated })}
+                  />
+                  <ImagesSection
+                    product={product}
+                    onProduct={(updated) => setLoaded({ status: 'ready', product: updated })}
+                  />
+                </>
               )
             : undefined}
         </EditorForm>
