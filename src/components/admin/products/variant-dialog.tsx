@@ -2,7 +2,7 @@
 
 import { CircleAlert, X } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { AdminVariant, AttributeDef } from '@/features/admin/products/schemas';
 import {
   emptyVariant,
@@ -12,6 +12,7 @@ import {
   type VariantValues,
 } from '@/features/admin/products/variant-form';
 import { routes } from '@/lib/routes';
+import { useDialogBehavior } from '@/lib/use-dialog-behavior';
 import { VariantFields } from './variant-fields';
 
 interface VariantDialogProps {
@@ -49,20 +50,14 @@ export function VariantDialog({
   const panel = useRef<HTMLDivElement>(null);
   const adding = mode === 'add';
 
-  // Focus goes into the dialog, and back to the button that opened it when it closes.
-  useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    panel.current?.querySelector<HTMLElement>('input, select')?.focus();
-    return () => opener?.focus();
-  }, []);
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !busy) onCancel();
-    }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [busy, onCancel]);
+  // Focus goes to the first field, and back to the button that opened the dialog on close.
+  useDialogBehavior(panel, {
+    open: true,
+    onEscape: () => {
+      if (!busy) onCancel();
+    },
+    initialFocus: (element) => element.querySelector<HTMLElement>('input, select'),
+  });
 
   return (
     <div
@@ -76,6 +71,7 @@ export function VariantDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="variant-dialog-title"
+        tabIndex={-1}
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-3">

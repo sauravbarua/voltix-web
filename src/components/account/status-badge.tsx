@@ -1,5 +1,6 @@
-import { STATUS_LABELS } from '@/features/orders/status';
+import { StatusPill } from '@/components/ui/status-pill';
 import type { OrderStatus } from '@/features/orders/schemas';
+import { STATUS_LABELS } from '@/features/orders/status';
 
 const TONES: Record<OrderStatus, { badge: string; dot: string }> = {
   PENDING_PAYMENT: { badge: 'bg-warn-bg text-warn-ink', dot: 'bg-warn-dot' },
@@ -12,12 +13,5 @@ const TONES: Record<OrderStatus, { badge: string; dot: string }> = {
 
 export function StatusBadge({ status }: { status: OrderStatus }) {
   const tone = TONES[status];
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-bold ${tone.badge}`}
-    >
-      <span className={`size-2 rounded-full ${tone.dot}`} aria-hidden="true" />
-      {STATUS_LABELS[status]}
-    </span>
-  );
+  return <StatusPill label={STATUS_LABELS[status]} badge={tone.badge} dot={tone.dot} />;
 }

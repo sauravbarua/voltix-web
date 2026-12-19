@@ -18,7 +18,6 @@ import {
   leafCategoryOptions,
   productCountLabel,
   STATUS_LABEL,
-  STATUS_TONE,
   variantCountLabel,
   type CategoryChoice,
 } from '@/features/admin/products/format';
@@ -46,6 +45,7 @@ import {
 import { totalPagesOf } from '@/features/catalog/listing-query';
 import { ApiError } from '@/lib/api/errors';
 import { cn } from '@/lib/utils';
+import { StatusBadge } from './status-badge';
 
 const SEARCH_DELAY_MS = 300;
 const SKELETON_ROWS = [0, 1, 2, 3, 4];
@@ -70,21 +70,6 @@ function statusErrorMessage(error: unknown): string {
   }
   if (error instanceof ApiError && error.status === 404) return 'Ce produit n’existe plus.';
   return 'Le statut n’a pas pu être modifié. Réessayez.';
-}
-
-function StatusBadge({ status }: { status: ProductStatus }) {
-  const tone = STATUS_TONE[status];
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold',
-        tone.badge,
-      )}
-    >
-      <span aria-hidden className={cn('size-1.5 rounded-full', tone.dot)} />
-      {STATUS_LABEL[status]}
-    </span>
-  );
 }
 
 export function AdminProductsView() {
