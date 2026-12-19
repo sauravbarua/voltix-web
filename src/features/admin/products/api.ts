@@ -1,16 +1,27 @@
 import { apiRequest } from '@/lib/api/request';
+import type { CreateProductBody, UpdateProductBody } from './product-form';
 import { productListQuery, type ProductListParams } from './query';
 import {
+  adminAttributeListSchema,
   adminProductPageSchema,
+  adminProductSchema,
+  brandOptionsSchema,
   categoryOptionsSchema,
   statusResultSchema,
+  type AdminProduct,
   type AdminProductPage,
+  type AttributeDef,
+  type BrandChoice,
   type CategoryOption,
   type ProductStatus,
 } from './schemas';
 
 /** Browser calls go through the Next.js proxy (baseUrl ''), like the other admin API files. */
 const ADMIN_API = '/admin';
+
+const productPath = (id: string): string => `${ADMIN_API}/products/${encodeURIComponent(id)}`;
+const withSignal = (signal: AbortSignal | undefined): { signal?: AbortSignal } =>
+  signal ? { signal } : {};
 
 export function listAdminProducts(
   params: ProductListParams,
@@ -19,19 +30,65 @@ export function listAdminProducts(
   return apiRequest(`${ADMIN_API}/products`, adminProductPageSchema, {
     baseUrl: '',
     query: productListQuery(params),
-    ...(signal ? { signal } : {}),
+    ...withSignal(signal),
   });
 }
 
 export function listAdminCategoryOptions(signal?: AbortSignal): Promise<CategoryOption[]> {
   return apiRequest(`${ADMIN_API}/categories`, categoryOptionsSchema, {
     baseUrl: '',
-    ...(signal ? { signal } : {}),
+    ...withSignal(signal),
   });
 }
 
 export async function changeProductStatus(id: string, status: ProductStatus): Promise<void> {
-  await apiRequest(`${ADMIN_API}/products/${encodeURIComponent(id)}/status`, statusResultSchema, {
+  await apiRequest(`${productPath(id)}/status`, statusResultSchema, {
+    baseUrl: '',
+    method: 'POST',
+    body: { status },
+  });
+}
+
+export function getAdminProduct(id: string, signal?: AbortSignal): Promise<AdminProduct> {
+  return apiRequest(productPath(id), adminProductSchema, { baseUrl: '', ...withSignal(signal) });
+}
+
+export function listAdminBrandOptions(signal?: AbortSignal): Promise<BrandChoice[]> {
+  return apiRequest(`${ADMIN_API}/brands`, brandOptionsSchema, {
+    baseUrl: '',
+    ...withSignal(signal),
+  });
+}
+
+export function listCategoryAttributes(
+  categoryId: string,
+  signal?: AbortSignal,
+): Promise<AttributeDef[]> {
+  return apiRequest(
+    `${ADMIN_API}/categories/${encodeURIComponent(categoryId)}/attributes`,
+    adminAttributeListSchema,
+    {
+      baseUrl: '',
+      ...withSignal(signal),
+    },
+  );
+}
+
+export function createProduct(body: CreateProductBody): Promise<AdminProduct> {
+  return apiRequest(`${ADMIN_API}/products`, adminProductSchema, {
+    baseUrl: '',
+    method: 'POST',
+    body,
+  });
+}
+
+export function updateProduct(id: string, body: UpdateProductBody): Promise<AdminProduct> {
+  return apiRequest(productPath(id), adminProductSchema, { baseUrl: '', method: 'PATCH', body });
+}
+
+/** Unlike changeProductStatus, this returns the whole product, for the edit page. */
+export function setProductStatus(id: string, status: ProductStatus): Promise<AdminProduct> {
+  return apiRequest(`${productPath(id)}/status`, adminProductSchema, {
     baseUrl: '',
     method: 'POST',
     body: { status },

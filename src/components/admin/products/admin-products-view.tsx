@@ -132,7 +132,7 @@ export function AdminProductsView() {
   // The search is sent a moment after the last key press, not on every letter.
   useEffect(() => {
     const next = cleanSearch(text);
-    if (next === lastPushed.current) return;
+    if (next === lastPushed.current) return undefined;
     const timer = setTimeout(() => {
       lastPushed.current = next;
       navigate({ q: next });
