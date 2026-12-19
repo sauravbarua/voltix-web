@@ -16,6 +16,7 @@ RUN pnpm install --frozen-lockfile
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+RUN mkdir -p public
 # The build never calls the API; these two only have to be valid URLs (same as in CI).
 RUN API_URL=http://localhost:4000 SITE_URL=http://localhost:3000 pnpm run build
 
@@ -33,5 +34,5 @@ RUN mkdir -p .next/cache && chown -R node:node .next
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:3000/healthz').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "server.js"]
