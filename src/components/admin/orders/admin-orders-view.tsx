@@ -38,7 +38,7 @@ const FIELD =
   'min-h-11 rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-sm focus:border-ink';
 
 export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
-  const router = useRouter();
+  const { push, replace } = useRouter();
   const [attempt, setAttempt] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const key = `${adminOrdersHref(params, { page: params.page })}#${attempt}`;
@@ -52,7 +52,7 @@ export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         if (errorInfo(error)?.status === 401) {
-          router.replace(
+          replace(
             `${routes.login}?next=${encodeURIComponent(adminOrdersHref(params, { page: params.page }))}`,
           );
           return;
@@ -61,7 +61,7 @@ export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
         setOutcome({ key, kind: 'error', requestId });
       });
     return () => controller.abort();
-  }, [key, params, router]);
+  }, [key, params, replace]);
 
   const current = outcome !== null && outcome.key === key ? outcome : null;
   const resetHref = adminOrdersHref({ ...DEFAULT_PARAMS, pageSize: params.pageSize });
@@ -69,7 +69,7 @@ export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = new FormData(event.currentTarget).get('search');
-    router.push(
+    push(
       adminOrdersHref(params, { search: normalizeQuery(typeof value === 'string' ? value : null) }),
     );
   }
@@ -102,7 +102,7 @@ export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
           id="o-st"
           value={params.status ?? ''}
           onChange={(event) =>
-            router.push(adminOrdersHref(params, { status: statusFromValue(event.target.value) }))
+            push(adminOrdersHref(params, { status: statusFromValue(event.target.value) }))
           }
           className={FIELD}
         >
@@ -236,7 +236,7 @@ export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
               id="o-size"
               value={params.pageSize}
               onChange={(event) =>
-                router.push(adminOrdersHref(params, { pageSize: Number(event.target.value) }))
+                push(adminOrdersHref(params, { pageSize: Number(event.target.value) }))
               }
               className={FIELD}
             >

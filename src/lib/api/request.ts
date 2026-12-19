@@ -8,7 +8,7 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export interface ApiRequestOptions {
   method?: HttpMethod;
   query?: Record<string, QueryValue>;
-  /** Sent as JSON. */
+  /** Sent as JSON, or as multipart/form-data when it is a FormData. */
   body?: unknown;
   headers?: Record<string, string>;
   signal?: AbortSignal;
@@ -43,8 +43,11 @@ async function execute(path: string, options: ApiRequestOptions): Promise<Respon
   const url = buildApiUrl(path, options.query, options.baseUrl ?? '');
   const headers = new Headers({ accept: 'application/json', ...options.headers });
 
-  let body: string | undefined;
-  if (options.body !== undefined) {
+  let body: string | FormData | undefined;
+  if (options.body instanceof FormData) {
+    // The browser writes the multipart boundary itself: no content-type here.
+    body = options.body;
+  } else if (options.body !== undefined) {
     body = JSON.stringify(options.body);
     headers.set('content-type', 'application/json');
   }
