@@ -1,23 +1,19 @@
-import { Breadcrumb } from '@/components/catalog/breadcrumb';
-import { routes } from '@/lib/routes';
+'use client';
+
+import { createContext, useContext } from 'react';
+import { createPortal } from 'react-dom';
+
+/** The element of the top bar that shows the current page; set by the shell. */
+export const CrumbSlotContext = createContext<HTMLElement | null>(null);
 
 interface AdminBreadcrumbProps {
-  /** The pages between "Administration" and the current one. */
+  /** Not shown any more: the top bar always reads "Administration / <page>". */
   trail?: readonly { label: string; href: string }[];
   current: { label: string; href: string };
 }
 
-export function AdminBreadcrumb({ trail = [], current }: AdminBreadcrumbProps) {
-  return (
-    <div className="mb-6">
-      <Breadcrumb
-        items={[
-          { label: 'Accueil', href: routes.home },
-          { label: 'Administration', href: routes.admin },
-          ...trail,
-          current,
-        ]}
-      />
-    </div>
-  );
+/** Renders nothing in the page: it puts the page label in the admin top bar. */
+export function AdminBreadcrumb({ current }: AdminBreadcrumbProps) {
+  const slot = useContext(CrumbSlotContext);
+  return slot ? createPortal(current.label, slot) : null;
 }

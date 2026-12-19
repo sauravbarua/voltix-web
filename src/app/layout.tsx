@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 import './globals.css';
+import { SiteChrome } from '@/components/layout/site-chrome';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { Toaster } from '@/components/ui/sonner';
@@ -43,11 +44,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         >
           Aller au contenu
         </a>
-        <SiteHeader categories={categories} cloudName={cloudName} />
-        <main id="contenu" tabIndex={-1} className="flex flex-1 flex-col">
+        <SiteChrome
+          header={<SiteHeader categories={categories} cloudName={cloudName} />}
+          footer={<SiteFooter categories={categories} />}
+        >
           {children}
-        </main>
-        <SiteFooter categories={categories} />
+        </SiteChrome>
         <Toaster />
       </body>
     </html>

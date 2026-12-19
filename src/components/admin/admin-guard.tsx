@@ -29,7 +29,11 @@ export function AdminGuard({ children }: { children: ReactNode }) {
 
   if (session.status === 'user') {
     return (
-      <div className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-12 sm:px-6">
+      <main
+        id="contenu"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-12 sm:px-6"
+      >
         <div
           role="alert"
           className="flex flex-col items-center gap-4 rounded-3xl border border-line bg-white px-6 py-12 text-center"
@@ -43,18 +47,20 @@ export function AdminGuard({ children }: { children: ReactNode }) {
             <Link href={routes.home}>Retour à l’accueil</Link>
           </Button>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div
+    <main
+      id="contenu"
+      tabIndex={-1}
       role="status"
       aria-label="Chargement de l’administration"
       className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-4 px-4 py-12 sm:px-6"
     >
       <Skeleton className="h-10 w-1/3" />
       <Skeleton className="h-72 w-full rounded-2xl" />
-    </div>
+    </main>
   );
 }
