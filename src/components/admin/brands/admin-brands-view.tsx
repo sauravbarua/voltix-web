@@ -251,7 +251,7 @@ export function AdminBrandsView({ cloudName }: { cloudName: string | undefined }
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Rechercher une marque"
-                className="min-h-11 w-full rounded-lg border border-ink/30 bg-white pl-10 pr-3 text-sm placeholder:text-muted"
+                className="min-h-11 w-full rounded-lg border border-ink/30 bg-white pl-10 pr-3 text-sm placeholder:text-muted focus:border-ink focus-visible:outline-none"
               />
             </label>
             <p className="sr-only" aria-live="polite">

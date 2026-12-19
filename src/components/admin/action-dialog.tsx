@@ -72,7 +72,7 @@ export function ActionDialog({
         aria-describedby={textId}
         className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-xl"
       >
-        <form onSubmit={submit}>
+        <form noValidate onSubmit={submit}>
           <div className="flex size-12 items-center justify-center rounded-full bg-info-bg text-info-ink">
             {icon}
           </div>

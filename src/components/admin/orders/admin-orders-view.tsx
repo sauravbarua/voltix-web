@@ -35,7 +35,7 @@ type Outcome =
   | { key: string; kind: 'error'; requestId: string | null };
 
 const FIELD =
-  'min-h-11 rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-sm focus:border-ink';
+  'min-h-11 rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-sm focus:border-ink focus-visible:outline-none';
 
 export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
   const { push, replace } = useRouter();
@@ -91,7 +91,7 @@ export function AdminOrdersView({ params }: { params: AdminOrdersParams }) {
           maxLength={100}
           defaultValue={params.search ?? ''}
           placeholder="N° de commande, client, e-mail"
-          className="min-h-11 w-full rounded-lg border border-ink/30 bg-white pl-10 pr-3 text-sm placeholder:text-muted"
+          className="min-h-11 w-full rounded-lg border border-ink/30 bg-white pl-10 pr-3 text-sm placeholder:text-muted focus:border-ink focus-visible:outline-none"
         />
       </form>
       <div className="flex min-w-40 flex-col gap-1.5">

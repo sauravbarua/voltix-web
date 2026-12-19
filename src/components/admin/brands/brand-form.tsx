@@ -15,7 +15,7 @@ import {
 import type { AdminBrand } from '@/features/admin/brands/schemas';
 
 const INPUT =
-  'min-h-11 w-full rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-base placeholder:text-muted focus:border-ink aria-[invalid=true]:border-bad-ink';
+  'min-h-11 w-full rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-base placeholder:text-muted focus:border-ink focus-visible:outline-none aria-[invalid=true]:border-bad-ink focus:aria-[invalid=true]:border-bad-ink';
 
 function FieldError({ id, message }: { id: string; message: string | undefined }) {
   if (!message) return null;

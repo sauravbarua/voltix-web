@@ -6,7 +6,7 @@ interface ShipFieldsProps {
 }
 
 const INPUT =
-  'min-h-11 w-full rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-base placeholder:text-muted focus:border-ink';
+  'min-h-11 w-full rounded-lg border-[1.5px] border-ink/30 bg-white px-3 text-base placeholder:text-muted focus:border-ink focus-visible:outline-none';
 
 /** The two optional free-text fields of the ship dialog (there is no carrier integration). */
 export function ShipFields({
