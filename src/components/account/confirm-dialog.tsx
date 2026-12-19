@@ -1,9 +1,10 @@
 'use client';
 
 import { Trash2 } from 'lucide-react';
-import { useEffect, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { useDialogBehavior } from '@/lib/use-dialog-behavior';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -31,18 +32,12 @@ export function ConfirmDialog({
   const titleId = useId();
   const textId = useId();
 
-  useEffect(() => {
-    if (open) panel.current?.querySelector('button')?.focus();
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !busy) onKeep();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, busy, onKeep]);
+  useDialogBehavior(panel, {
+    open,
+    onEscape: () => {
+      if (!busy) onKeep();
+    },
+  });
 
   if (!open) return null;
   return (
@@ -61,6 +56,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={textId}
+        tabIndex={-1}
         className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-xl"
       >
         <div className="flex size-12 items-center justify-center rounded-full bg-bad-bg text-bad-ink">

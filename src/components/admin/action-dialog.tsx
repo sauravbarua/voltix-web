@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react';
+import { useId, useRef, type FormEvent, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { useDialogBehavior } from '@/lib/use-dialog-behavior';
 
 interface ActionDialogProps {
   open: boolean;
@@ -34,18 +35,12 @@ export function ActionDialog({
   const titleId = useId();
   const textId = useId();
 
-  useEffect(() => {
-    if (open) panel.current?.querySelector<HTMLElement>('input, button')?.focus();
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !busy) onCancel();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, busy, onCancel]);
+  useDialogBehavior(panel, {
+    open,
+    onEscape: () => {
+      if (!busy) onCancel();
+    },
+  });
 
   if (!open) return null;
 
@@ -70,6 +65,7 @@ export function ActionDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={textId}
+        tabIndex={-1}
         className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-xl"
       >
         <form noValidate onSubmit={submit}>

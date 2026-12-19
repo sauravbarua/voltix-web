@@ -1,7 +1,9 @@
 'use client';
 
 import { X } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+
+import { useDialogBehavior } from '@/lib/use-dialog-behavior';
 
 interface ModalProps {
   titleId: string;
@@ -24,19 +26,13 @@ export function Modal({
 }: ModalProps) {
   const panel = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    panel.current?.focus();
-    return () => previous?.focus();
-  }, []);
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !locked) onClose();
-    }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [locked, onClose]);
+  useDialogBehavior(panel, {
+    open: true,
+    onEscape: () => {
+      if (!locked) onClose();
+    },
+    initialFocus: (element) => element,
+  });
 
   return (
     <div
