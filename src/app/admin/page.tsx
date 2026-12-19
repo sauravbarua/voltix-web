@@ -1,8 +1,17 @@
-import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
+import { AdminBreadcrumb } from '@/components/admin/admin-breadcrumb';
+import { AdminDashboardView } from '@/components/admin/dashboard/admin-dashboard-view';
+import { ADMIN_DASHBOARD_PATH } from '@/features/admin/dashboard/period';
 
-import { ADMIN_ORDERS_PATH } from '@/features/admin/paths';
+export const metadata = { title: 'Tableau de bord' };
 
-// Placeholder until the dashboard exists (Phase 14).
-export default function AdminHomePage(): never {
-  redirect(ADMIN_ORDERS_PATH);
+export default function AdminDashboardPage() {
+  return (
+    <>
+      <AdminBreadcrumb current={{ label: 'Tableau de bord', href: ADMIN_DASHBOARD_PATH }} />
+      <Suspense>
+        <AdminDashboardView />
+      </Suspense>
+    </>
+  );
 }
