@@ -55,6 +55,7 @@ import { StatusBadge } from './status-badge';
 import { VariantFields } from './variant-fields';
 import { ImagesSection } from './images-section';
 import { VariantsSection } from './variants-section';
+import { useUnsavedWarning } from '@/lib/use-unsaved-warning';
 
 const CARD = 'rounded-2xl border border-line bg-white';
 const CARD_TITLE = 'font-display text-xl font-bold';
@@ -136,6 +137,7 @@ function EditorForm({ product, brands, categories, onSaved, children }: FormProp
   const axisDefs = allDefs.filter((def) => def.scope === 'VARIANT').sort(byPosition);
 
   const dirty = JSON.stringify({ values, specInputs }) !== JSON.stringify(baseline);
+  useUnsavedWarning(dirty);
   const canSubmit =
     !busy &&
     (creating ? defsStatus === 'ready' || defsStatus === 'none' : defsStatus !== 'loading');
