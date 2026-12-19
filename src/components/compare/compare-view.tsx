@@ -181,7 +181,7 @@ export function CompareView({ cloudName }: { cloudName: string | undefined }) {
                     >
                       <X className="size-4" aria-hidden="true" />
                     </button>
-                    <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-soft">
+                    <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-white">
                       {product.image !== null && cloudName ? (
                         <Image
                           src={buildImageUrl(cloudName, product.image.publicId, 480)}

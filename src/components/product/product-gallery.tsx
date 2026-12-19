@@ -28,7 +28,7 @@ export function ProductGallery({ images, imageUrls, name }: ProductGalleryProps)
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-tone-5">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-white">
         {current && mainSrc ? (
           <Image
             src={mainSrc}
@@ -61,7 +61,7 @@ export function ProductGallery({ images, imageUrls, name }: ProductGalleryProps)
                   aria-current={position === index ? 'true' : undefined}
                   onClick={() => setIndex(position)}
                   className={cn(
-                    'relative block aspect-square w-full overflow-hidden rounded-2xl border-2 bg-tone-5',
+                    'relative block aspect-square w-full overflow-hidden rounded-2xl border-2 bg-white',
                     position === index ? 'border-ink' : 'border-transparent hover:border-ink/40',
                   )}
                 >
