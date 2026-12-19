@@ -39,6 +39,23 @@ function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
 }
 
+type ExpiredListener = () => void;
+const expiredListeners = new Set<ExpiredListener>();
+
+/** Calls `listener` when a request is refused with 401 outside /auth. Returns an unsubscribe. */
+export function onSessionExpired(listener: ExpiredListener): () => void {
+  expiredListeners.add(listener);
+  return () => {
+    expiredListeners.delete(listener);
+  };
+}
+
+function notifyIfExpired(path: string, status: number): void {
+  // /auth answers 401 for a wrong password or no session yet: that is not an expiry.
+  if (status !== 401 || path.startsWith('/auth/')) return;
+  for (const listener of expiredListeners) listener();
+}
+
 async function execute(path: string, options: ApiRequestOptions): Promise<Response> {
   const url = buildApiUrl(path, options.query, options.baseUrl ?? '');
   const headers = new Headers({ accept: 'application/json', ...options.headers });
@@ -73,7 +90,10 @@ async function execute(path: string, options: ApiRequestOptions): Promise<Respon
     });
   }
 
-  if (!response.ok) throw await ApiError.fromResponse(response);
+  if (!response.ok) {
+    notifyIfExpired(path, response.status);
+    throw await ApiError.fromResponse(response);
+  }
   return response;
 }
 
