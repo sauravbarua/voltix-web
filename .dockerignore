@@ -1,0 +1,12 @@
+.git
+.github
+.husky
+.next
+node_modules
+coverage
+.env
+.env.*
+*.log
+tsconfig.tsbuildinfo
+Dockerfile
+.dockerignore

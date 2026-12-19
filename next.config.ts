@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   poweredByHeader: false,
   // The API builds its Stripe and e-mail return links with English paths.
   async redirects() {
