@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { ApiError } from '@/lib/api/errors';
+import { onSessionExpired } from '@/lib/api/request';
 import { fetchMe, logout, refreshSession } from './api';
 import type { AuthUser } from './schemas';
 
@@ -75,6 +76,12 @@ async function restore(): Promise<void> {
     publish(OUT);
   }
 }
+
+// Otherwise the login page would still see a signed-in user and send them straight back.
+onSessionExpired(() => {
+  writeHint(false);
+  publish(OUT);
+});
 
 /** Loads the session once per page. */
 export function ensureSession(): void {
