@@ -15,6 +15,7 @@ import {
   type CategoryOption,
   type ProductStatus,
 } from './schemas';
+import type { UpdateVariantBody, VariantBody } from './variant-form';
 
 /** Browser calls go through the Next.js proxy (baseUrl ''), like the other admin API files. */
 const ADMIN_API = '/admin';
@@ -92,5 +93,22 @@ export function setProductStatus(id: string, status: ProductStatus): Promise<Adm
     baseUrl: '',
     method: 'POST',
     body: { status },
+  });
+}
+
+/** Both variant routes answer with the whole product. */
+export function addVariant(productId: string, body: VariantBody): Promise<AdminProduct> {
+  return apiRequest(`${productPath(productId)}/variants`, adminProductSchema, {
+    baseUrl: '',
+    method: 'POST',
+    body,
+  });
+}
+
+export function updateVariant(variantId: string, body: UpdateVariantBody): Promise<AdminProduct> {
+  return apiRequest(`${ADMIN_API}/variants/${encodeURIComponent(variantId)}`, adminProductSchema, {
+    baseUrl: '',
+    method: 'PATCH',
+    body,
   });
 }

@@ -53,7 +53,7 @@ import { Field, INPUT_CLASS } from './field';
 import { SpecFields } from './spec-fields';
 import { StatusBadge } from './status-badge';
 import { VariantFields } from './variant-fields';
-import { VariantsTable } from './variants-table';
+import { VariantsSection } from './variants-section';
 
 const CARD = 'rounded-2xl border border-line bg-white';
 const CARD_TITLE = 'font-display text-xl font-bold';
@@ -664,14 +664,11 @@ export function ProductEditor({ productId }: { productId: string | null }) {
         >
           {product
             ? ({ axes }) => (
-                <section className={CARD}>
-                  <div className="border-b border-line px-5 py-3">
-                    <h2 className={CARD_TITLE}>Variantes</h2>
-                  </div>
-                  <div className="p-5">
-                    <VariantsTable variants={product.variants} axes={axes} />
-                  </div>
-                </section>
+                <VariantsSection
+                  product={product}
+                  axes={axes}
+                  onProduct={(updated) => setLoaded({ status: 'ready', product: updated })}
+                />
               )
             : undefined}
         </EditorForm>

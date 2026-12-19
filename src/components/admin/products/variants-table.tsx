@@ -1,3 +1,4 @@
+import { Pencil } from 'lucide-react';
 import { formatPrice } from '@/features/admin/products/format';
 import type { AdminVariant, AttributeDef } from '@/features/admin/products/schemas';
 import { formatInput } from '@/features/admin/products/spec-form';
@@ -12,9 +13,11 @@ function axisText(axis: AttributeDef, variant: AdminVariant): string {
 interface VariantsTableProps {
   variants: readonly AdminVariant[];
   axes: readonly AttributeDef[];
+  /** When given, each row gets an edit button. */
+  onEdit?: (variant: AdminVariant) => void;
 }
 
-export function VariantsTable({ variants, axes }: VariantsTableProps) {
+export function VariantsTable({ variants, axes, onEdit }: VariantsTableProps) {
   if (variants.length === 0)
     return <p className="text-sm text-muted">Ce produit n’a pas encore de variante.</p>;
   return (
@@ -46,6 +49,11 @@ export function VariantsTable({ variants, axes }: VariantsTableProps) {
             <th scope="col" className="px-3 py-2.5 font-semibold">
               Actif
             </th>
+            {onEdit ? (
+              <th scope="col" className="px-3 py-2.5 font-semibold">
+                <span className="sr-only">Modifier</span>
+              </th>
+            ) : null}
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -79,6 +87,19 @@ export function VariantsTable({ variants, axes }: VariantsTableProps) {
               </td>
               <td className="px-3 py-2.5">{variant.stockAvailable}</td>
               <td className="px-3 py-2.5">{variant.isActive ? 'Oui' : 'Non'}</td>
+              {onEdit ? (
+                <td className="px-3 py-2.5">
+                  <button
+                    type="button"
+                    aria-label={`Modifier la variante ${variant.sku}`}
+                    title="Modifier la variante"
+                    onClick={() => onEdit(variant)}
+                    className="inline-flex size-10 items-center justify-center rounded-lg text-muted hover:bg-soft hover:text-ink"
+                  >
+                    <Pencil className="size-4" aria-hidden="true" />
+                  </button>
+                </td>
+              ) : null}
             </tr>
           ))}
         </tbody>

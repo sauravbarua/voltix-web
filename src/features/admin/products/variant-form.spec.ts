@@ -7,6 +7,7 @@ import {
   euroToCents,
   hasSwatch,
   readVariant,
+  toUpdateVariantBody,
   variantValuesOf,
   type VariantValues,
 } from './variant-form';
@@ -148,6 +149,41 @@ describe('variantValuesOf', () => {
       isActive: false,
       axes: { color: 'Noir', storage_gb: '128' },
       swatches: { color: '#111418' },
+    });
+  });
+});
+
+describe('toUpdateVariantBody', () => {
+  it('clears the optional prices and EAN with null, and leaves the stock out', () => {
+    const { body } = readVariant(filled({ stock: '9' }), [], { requireAxes: false });
+    expect(body && toUpdateVariantBody(body)).toEqual({
+      sku: 'APL-1',
+      ean: null,
+      priceCents: 81900,
+      compareAtPriceCents: null,
+      isActive: true,
+      attributes: {},
+      swatches: {},
+    });
+  });
+
+  it('keeps what was filled in', () => {
+    const values = filled({
+      ean: '0194253392033',
+      compareAt: '969',
+      position: '2',
+      axes: { color: 'Noir' },
+    });
+    const { body } = readVariant(values, [COLOR], { requireAxes: false });
+    expect(body && toUpdateVariantBody(body)).toEqual({
+      sku: 'APL-1',
+      ean: '0194253392033',
+      priceCents: 81900,
+      compareAtPriceCents: 96900,
+      isActive: true,
+      position: 2,
+      attributes: { color: 'Noir' },
+      swatches: {},
     });
   });
 });

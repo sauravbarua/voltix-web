@@ -169,3 +169,32 @@ export function readVariant(
   if (position !== null) body.position = position;
   return { body, errors };
 }
+
+export interface UpdateVariantBody {
+  sku: string;
+  /** null clears the EAN. */
+  ean: string | null;
+  priceCents: number;
+  /** null clears the compare-at price. */
+  compareAtPriceCents: number | null;
+  isActive: boolean;
+  position?: number;
+  attributes: Record<string, AttributeValue>;
+  /** The API wants the swatches together with the attributes. */
+  swatches: Record<string, string>;
+}
+
+/** The stock is left out: it only changes through the stock route. */
+export function toUpdateVariantBody(body: VariantBody): UpdateVariantBody {
+  const update: UpdateVariantBody = {
+    sku: body.sku,
+    ean: body.ean ?? null,
+    priceCents: body.priceCents,
+    compareAtPriceCents: body.compareAtPriceCents ?? null,
+    isActive: body.isActive,
+    attributes: body.attributes,
+    swatches: body.swatches,
+  };
+  if (body.position !== undefined) update.position = body.position;
+  return update;
+}
